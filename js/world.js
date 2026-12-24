@@ -85,8 +85,8 @@ class World {
   // slide a mover along edges and out of solid props
   move(o, dx, dz, lock, r = .45, enemy = false, extra = []) {
     if (this.ok(o.x + dx, o.z + dz, lock)) { o.x += dx; o.z += dz; } else if (this.ok(o.x + dx, o.z, lock)) o.x += dx; else if (this.ok(o.x, o.z + dz, lock)) o.z += dz;
-    // Catching the corner beside an open bridge slides you onto it.
-    if (lock < 0) for (const b of this.bridges) { if (!b.open || b.k < .98) continue; const A = this.isles[b.a], X = o.x - A.x, Z = o.z - A.z, t = X * b.ux + Z * b.uz, side = X * b.uz - Z * b.ux; if (t > b.s - 2.6 && t < b.e + 2.6 && Math.abs(side) > .9 && Math.abs(side) < 3 && Math.abs(dx * b.ux + dz * b.uz) > .02) { const n = Math.min(Math.abs(side), Math.hypot(dx, dz) * .8) * Math.sign(side), x = o.x - b.uz * n, z = o.z + b.ux * n; if (this.ok(x, z, lock)) { o.x = x; o.z = z; } } }
+    // Catching the corner beside an open bridge slides you onto it, a little back from the rim where the rim curves in.
+    if (lock < 0) for (const b of this.bridges) { if (!b.open || b.k < .98) continue; const A = this.isles[b.a], X = o.x - A.x, Z = o.z - A.z, t = X * b.ux + Z * b.uz, side = X * b.uz - Z * b.ux; if (t > b.s - 2.6 && t < b.e + 2.6 && Math.abs(side) > .9 && Math.abs(side) < 3 && Math.abs(dx * b.ux + dz * b.uz) > .02) { const n = Math.min(Math.abs(side), Math.hypot(dx, dz) * .8) * Math.sign(side), q = (t < b.L / 2 ? -1 : 1) * Math.abs(n); for (const w of [0, .5, 1, 2]) { const x = o.x - b.uz * n + b.ux * q * w, z = o.z + b.ux * n + b.uz * q * w; if (this.ok(x, z, lock)) { o.x = x; o.z = z; break; } } } }
     for (const L of [this.obs, extra]) for (const b of L) { if (b.foe && !enemy) continue; const X = o.x - b.x, Z = o.z - b.z, d = Math.hypot(X, Z), m = b.r + r; if (d < m && d > .001) { const nx = b.x + X / d * m, nz = b.z + Z / d * m; if (this.ok(nx, nz, lock)) { o.x = nx; o.z = nz; } } }
   }
   restore(i) { if (this.rings[i]) return; const I = this.isles[i]; this.rings[i] = I.r + 9; RINGS[i].set(I.x, I.z, .1, 1); Snd.play('wake'); }
