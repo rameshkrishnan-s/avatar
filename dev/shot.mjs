@@ -1,0 +1,30 @@
+// Dev only. Real screenshots of a hero without opening a browser window.
+//   node dev/shot.mjs out.png                         front, 3/4, side, back and face close-ups of Suri
+//   node dev/shot.mjs out.png --views "0.1,face,0.8;0.35,1,5" --cols 2      each view is turn(radians),height or "face",distance(metres)
+//   node dev/shot.mjs out.png --mood happy            calm soft happy fierce shout sad shut ouch
+//   node dev/shot.mjs out.png --moves "run,strikes"   one row of frames per move: idle fidget run stop strikes q e r dash hurt turn "run and strike" wave bow dance comfort solo flip nap water sign tea bird hot; --yaw 0.9 --frames 10
+//   --hero suri   --js "expression printed as JSON"   --size 480x560
+import http from 'node:http'; import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises'; import { spawn } from 'node:child_process'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
+const root = process.env.SHOT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; }, out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'shot.png', hero = arg('hero', 'suri');
+const type = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', json: 'application/json' };
+const srv = http.createServer(async (q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(root, p); try { if (!f.startsWith(root + path.sep)) throw 0; const m = p.match(/models\/(\w+)\.data\.js$/), b = m && m[1] !== hero && !arg('all') ? '' : await readFile(f); r.writeHead(200, { 'content-type': type[f.split('.').pop()] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+await new Promise((ok) => srv.listen(0, '127.0.0.1', ok)); const port = srv.address().port, dir = await mkdtemp(path.join(os.tmpdir(), 'shot-'));
+const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--mute-audio', '--window-size=900,1000', '--enable-unsafe-swiftshader', '--use-angle=' + (process.env.ANGLE || 'swiftshader'), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const stop = async (c) => { chrome.kill(); srv.close(); await new Promise((r) => setTimeout(r, 300)); await rm(dir, { recursive: true, force: true }).catch(() => {}); process.exit(c); }; const kill = setTimeout(() => { console.error('timed out'); stop(1); }, 110000);
+const base = await new Promise((ok) => { let t = ''; chrome.stderr.on('data', (d) => { t += d; const m = t.match(/ws:\/\/127\.0\.0\.1:(\d+)/); if (m) ok(m[1]); }); });
+const tab = (await (await fetch(`http://127.0.0.1:${base}/json/list`)).json()).find((t) => t.type === 'page'), ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
+let id = 0; const wait = {}, errs = []; ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id) wait[m.id]?.(m); else if (m.method === 'Runtime.exceptionThrown') errs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); }; const send = (method, params = {}) => new Promise((r) => { wait[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
+const run = async (x) => { const m = await send('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (m.result?.exceptionDetails) throw new Error(m.result.exceptionDetails.exception?.description || 'page error'); return m.result?.result?.value; };
+try {
+  await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate', { url: `http://127.0.0.1:${port}/` }); for (let i = 0; i < 200; i++) { await new Promise((r) => setTimeout(r, 200)); if (errs.length) throw new Error(errs[0]); if (await run('typeof G !== "undefined" && !!G.rend && !!G.P || (typeof G !== "undefined" && !!G.scene)').catch(() => 0)) break; } await new Promise((r) => setTimeout(r, 400));
+  const [w, h] = arg('size', '480x560').split('x').map(Number), moves = arg('moves'), mood = arg('mood'), views = arg('views', '0.1,face,0.8;0.65,face,0.8;-1.4,face,0.9;0.35,1,5;1.57,1,5;2.8,1,5').split(';').map((v) => v.split(',').map((q) => (q === 'face' ? q : +q))), cols = +arg('cols', 3);
+  const js = arg('js'); if (js) console.log(JSON.stringify(await run(js)));
+  else {
+    if (moves) await run(`import('/dev/motion-strip.js').then(async m => { const all = [...m.BASE, ...m.FIGHT, ...m.MORE, ...(m.EMOTE || []), ...(m.CLOSE || [])], want = ${JSON.stringify(moves.split(','))}; m.strip('${hero}', all.filter(q => want.includes(q[0])), ${+arg('yaw', 0.9)}, ${+arg('frames', 10)}, ${+arg('far', 6.2)}); return 1; })`);
+    else await run(`import('/dev/cast-sheet.js').then(m => m.sheet(${JSON.stringify(views)}, ['${hero}'], ${mood ? `(r) => { r.cast?.mood('${mood}'); r.cast?.tick(1); }` : 'null'}, ${cols}, ${w}, ${h}))`);
+    const data = await run(`(() => { const c = [...document.querySelectorAll('#sheet canvas, #strip canvas')]; if (!c.length) return null; if (c.length === 1) return c[0].toDataURL(); const w = c[0].width, h = c[0].height, n = Math.min(${moves ? +arg('frames', 10) : cols}, c.length), o = document.createElement('canvas'); o.width = w * n; o.height = h * Math.ceil(c.length / n); const x = o.getContext('2d'); c.forEach((q, i) => x.drawImage(q, i % n * w, (i / n | 0) * h)); return o.toDataURL(); })()`);
+    if (data) await writeFile(out, Buffer.from(data.split(',')[1], 'base64')); else { const s = await send('Page.captureScreenshot'); await writeFile(out, Buffer.from(s.result.data, 'base64')); } console.log('wrote', path.resolve(out));
+  }
+  if (errs.length) console.log('page errors:', errs.slice(0, 3));
+} catch (e) { console.error(String(e.message || e)); clearTimeout(kill); await stop(1); }
+clearTimeout(kill); await stop(0);

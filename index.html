@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Unrung Bell</title>
+<meta name="claude:search" content="The Unrung Bell is a 3D story adventure game played in the browser. The player leads four elemental heroes (air, earth, water and fire) across floating isles, fights felt monsters and four bosses, swaps heroes mid-fight, and uses emotes such as waving, bowing and dancing to wake silenced townsfolk. Bright toon-shaded action RPG with four chapters and two endings.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" as="image" href="assets/bending.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b64125' d='M2 19Q6 17 6 10A6 6 0 0 1 18 10Q18 17 22 19Z M9 20A3 3 0 0 0 15 20Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="game">
+  <canvas id="view" aria-label="Game view"></canvas>
+  <div id="hurt"></div>
+  <div id="fxl"></div>
+  <div id="party"></div>
+  <div id="goal" hidden><span></span></div>
+  <button id="menuBtn" aria-label="Pause menu"></button>
+  <div id="boss" hidden><b></b><i><u></u></i></div>
+  <div id="arrow" hidden><svg viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 4-8z"/></svg></div>
+  <button id="leave">‹ Main menu</button>
+  <div id="moves"></div>
+  <div id="skills"></div>
+  <button id="emoBtn" aria-label="Emotes"></button>
+  <div id="stick"><i></i></div>
+  <div id="toast" role="status"></div>
+  <div id="card"></div>
+  <div id="wheel" hidden></div>
+  <div id="talk" hidden><img alt=""><div><b></b><p></p></div><em>Tap or press Space</em></div>
+  <div id="panel" hidden></div>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/audio.js?v=8"></script>
+<script src="js/rig.js?v=8"></script>
+<script src="js/look.js?v=8"></script>
+<script src="js/models/anime.js?v=8"></script>
+<script src="js/models/cast.js?v=8"></script>
+<script src="js/models/gear.js?v=8"></script>
+<script src="js/models/suri.data.js?v=8"></script>
+<script src="js/models/bram.data.js?v=8"></script>
+<script src="js/models/nerin.data.js?v=8"></script>
+<script src="js/models/ozan.data.js?v=8"></script>
+<script src="js/world.js?v=8"></script>
+<script src="js/bending.js?v=8"></script>
+<script src="js/motion/core.js?v=8"></script>
+<script src="js/motion/suri.js?v=8"></script>
+<script src="js/motion/bram.js?v=8"></script>
+<script src="js/motion/nerin.js?v=8"></script>
+<script src="js/motion/ozan.js?v=8"></script>
+<script src="js/motion/folk.js?v=8"></script>
+<script src="js/motion/moves.js?v=8"></script>
+<script src="js/motion/body.js?v=8"></script>
+<script src="js/combat.js?v=8"></script>
+<script src="js/story.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+<script src="js/game.js?v=8"></script>
+</body>
+</html>

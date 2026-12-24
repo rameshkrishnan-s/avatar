@@ -1,0 +1,13 @@
+{
+  "name": "the-unrung-bell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An original elemental story adventure for the browser",
+  "scripts": {
+    "vendor": "cp node_modules/three/build/three.min.js vendor/three.min.js",
+    "start": "python3 -m http.server 5178"
+  },
+  "dependencies": {
+    "three": "0.159.0"
+  }
+}

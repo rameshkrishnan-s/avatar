@@ -1,0 +1,7 @@
+node_modules/
+output/playwright/
+output/
+.playwright-cli/
+.claude/
+.vercel/
+.env*
