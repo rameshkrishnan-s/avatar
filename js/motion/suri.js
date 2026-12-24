@@ -23,14 +23,11 @@ function aim(o, base) {
 // Wrists. push: palm to the front, fingers up. flat: palm down. trail: the hand drags behind the swing.
 const push = { R: [-1.05, 1.15, 0], L: [-1.05, -1.15, 0] }, flat = { R: [-0.25, 1.1, 0], L: [-0.25, -1.1, 0] }, trail = { R: [0.45, 0.9, 0], L: [0.45, -0.9, 0] };
 
-// A hand pulled in at the hip with the elbow driven back.
-const chamber = { R: { aR: [-0.42, -0.85, -0.3, 0.43], eR: [-0.25, -0.1, -1] }, L: { aL: [0.42, -0.85, -0.3, 0.43], eL: [0.25, -0.1, -1] } };
-
 // ---- standing. Three-quarter on, right foot first and light on the balls of the feet. Her weight rolls between two ends:
-// sunk over the front knee with a loose arm out, and sat back on the rear leg with the front heel up.
+// over the front knee with the front arm long, and back over the rear leg with the chest open. The hips stay level; hips and shoulders turn against each other.
 const feet = { R: [0.17, 0.4, 0, 0.2, 0.2], L: [0.2, -0.36, 0, 0.35, 0.8] };
-const fore = aim({ hip: [0.04, -0.32, 0.19], root: [0.15, 0.12, 0.04], torso: [0.24, 0.2, 0.02], head: [-0.08, 0, 0], aR: [-0.12, -0.02, 1, 0.63], eR: [-0.7, -1, 0], aL: [0.65, -0.75, 0.3, 0.5], eL: [0.8, -0.2, -0.9], ...feet, wR: push.R, wL: [-0.9, -1.1, 0] });
-const aft = aim({ hip: [-0.04, -0.15, -0.22], root: [-0.08, 0.05, -0.05], torso: [0.12, 0.5, -0.04], head: [-0.02, 0, 0], aR: [-0.12, 0.05, 1, 0.42], eR: [-0.9, -0.8, 0], aL: [0.5, -0.3, 0.6, 0.45], eL: [0.9, -0.2, -0.8], ...feet, wR: [-0.5, 0.7, 0], wL: [-0.7, -0.9, 0] });
+const fore = aim({ hip: [0.05, -0.28, 0.18], root: [0.14, 0.34, 0.05], torso: [0.24, -0.22, 0.02], head: [-0.08, 0, 0], aR: [-0.12, -0.14, 1, 0.64], eR: [-0.7, -1, 0], aL: [0.65, -0.75, 0.3, 0.5], eL: [0.8, -0.2, -0.9], ...feet, wR: push.R, wL: [-0.9, -1.1, 0] });
+const aft = aim({ hip: [-0.05, -0.19, -0.21], root: [-0.07, -0.08, -0.06], torso: [0.1, 0.7, -0.05], head: [-0.02, 0, 0], aR: [-0.1, 0.32, 1, 0.42], eR: [-0.9, -0.8, 0], aL: [0.45, -0.2, 0.7, 0.44], eL: [0.9, -0.2, -0.8], ...feet, wR: [-0.5, 0.7, 0], wL: [-0.7, -0.9, 0] });
 const easy = pose({}, MOTION.mix(aft, fore, 0.5));
 
 // Ready: side on, low, front palm on the foe, back palm open by the hip.
@@ -42,11 +39,12 @@ const brake = aim({ hip: [0, -0.3, 0.02], root: [0.14, -0.15, 0], torso: [0.3, -
 // The dash strike, right foot first. She flies flat along the ground, right hand leading and the left wound back past her hip; the chest whips
 // round, the left palm spears out, and one line runs from the back heel to the finger tips. Then the front heel digs in and she leans back against it.
 const fist = [0, 0, 0];
-const coil = aim({ hip: [0, -0.34, 0.02], root: [1.15, 0.45, 0], torso: [0.15, 0.95, 0], head: [-0.75, 0, 0], aL: [0.25, -0.15, -1, 0.62], eL: [0.4, 0.2, -1], aR: [-0.05, 0.1, 1, 0.62], eR: [-0.6, -1, 0], wL: [-0.3, -0.6, 0], wR: push.R });
+const line = [-0.78, -0.1, -0.62], spear = { R: [0, -0.6, -1], L: [0, 0.6, 1] }; // elbow turned out so the arm runs straight, palm up and open
+const coil = aim({ hip: [0, -0.34, 0.02], root: [1.08, 0.45, 0], torso: [0.12, 0.95, 0], head: [-0.7, 0, 0], aL: [0.25, -0.15, -1, 0.62], eL: [0.4, 0.2, -1], aR: [-0.05, 0.1, 1, 0.62], eR: [-0.6, -1, 0], wL: [-0.3, -0.6, 0], wR: push.R });
 const reachR = { R: [0.17, 0.56, 0, 0, 0.05], L: [0.2, -0.68, 0, 0.8, 0.5] };
 const hauled = { aR: [-0.15, 0.25, -1, 0.66], eR: [-0.4, 0, -0.8], wR: trail.R }; // the other arm flung straight back
-const snap = aim({ hip: [0, -0.5, 0.08], root: [0.92, -0.45, 0], torso: [0.15, -1, 0], head: [-0.76, 0, 0.55], aL: [0, 0.16, 1, 0.675], eL: [1, -0.3, 0], ...hauled, ...reachR, wL: push.L });
-const past = aim({ hip: [0, -0.53, 0.14], root: [0.98, -0.55, 0], torso: [0.18, -1.2, 0.04], head: [-0.8, 0, 0.6], aL: [-0.08, 0.2, 1, 0.675], eL: [1, -0.3, 0], ...hauled, ...reachR, wL: [-1.2, -0.8, 0] });
+const snap = aim({ hip: [0, -0.48, 0.08], root: [0.68, -0.4, 0], torso: [0.1, -1.05, 0], head: [-0.95, 0.75, 0.5], aL: [0, 0.18, 1, 0.675], eL: [1, -0.3, 0], ...hauled, ...reachR, wL: spear.L });
+const past = aim({ hip: [0, -0.48, 0.18], root: [0.62, -0.55, 0], torso: [0.12, -1.22, 0.04], head: [-0.95, 0.85, 0.5], aL: [-0.06, 0.2, 1, 0.675], eL: [1, -0.3, 0], ...hauled, ...reachR, wL: spear.L });
 const heel = { R: [0.17, 0.62, 0, -0.55, 0.05], L: [0.3, -0.42, 0, 0, 1] };
 const dig = aim({ hip: [0.02, -0.34, -0.12], root: [-0.72, -0.6, 0], torso: [0.12, -0.7, 0.1], head: [0.3, 0, 0], aL: [0.05, 0.05, 1, 0.62], eL: [0.6, -0.8, 0], aR: [-0.3, 0.1, -1, 0.62], eR: [-0.4, 0, -0.8], ...heel, wL: push.L, wR: trail.R });
 const heave = aim({ hip: [0, -0.3, 0], root: [0.2, -0.1, 0], torso: [0.4, 0.1, 0], head: [-0.2, 0, 0], aL: [0.35, -0.7, 0.6, 0.5], eL: [0.8, -0.2, -0.6], aR: [-0.5, -0.3, 0.6, 0.5], eR: [-0.9, -0.2, -0.4], R: [0.15, 0.46, 0, 0, 0.1], L: [0.22, -0.4, 0, 0.3, 0.9], wL: flat.L, wR: flat.R });
@@ -57,15 +55,15 @@ const skim = aim({ hip: [0, -0.32, 0.12], root: [1, 0.05, 0.24], torso: [0.32, 0
 const plant = aim({ hip: [0, -0.4, 0.2], root: [0.6, 0.1, 0.1], torso: [0.42, 0.35, 0.05], head: [-0.3, 0, 0], aR: [-0.3, -0.5, 0.9, 0.5], eR: [-0.8, -0.4, 0], aL: [0.4, 0.35, -0.9, 0.67], eL: [0.4, 0, -0.8], R: [0.15, 0.62, 0, -0.1, 0.1], L: [0.2, -0.55, 0, 0.9, 0.3], wR: flat.R, wL: trail.L });
 const deep = aim({ hip: [0.02, -0.52, 0.24], root: [0.3, 0.15, 0], torso: [0.6, 0.5, 0], head: [-0.2, 0, 0], aR: [-0.45, -1, 0.3, 0.64], eR: [-0.8, 0, -0.5], aL: [0.6, 0, -0.9, 0.62], eL: [0.4, 0, -0.8], R: [0.15, 0.6, 0, 0, 0.1], L: [0.2, -0.5, 0, 0.8, 0.4], wR: [-0.9, 1.1, 0], wL: trail.L });
 const rear = aim({ hip: [0, -0.36, -0.12], root: [0.02, 0.1, 0], torso: [0.3, 0.3, 0], aR: [-0.15, -0.3, 1, 0.5], eR: [-0.7, -1, 0], aL: [0.6, -0.6, -0.2, 0.5], eL: [0.6, -0.2, -0.9], R: [0.13, 0.52, 0, -0.15, 0.1], L: [0.16, -0.42, 0, 0, 0.8], wR: push.R, wL: flat.L });
-// Two ways out of a strike. After the lunge she springs back onto the rear leg, hands snatched in and the front heel up.
-// After the rising palm her arms windmill: the right one falls and sweeps back past her hip as the left comes through in front, and she sinks low under it.
-const spring1 = aim({ hip: [0.02, -0.2, -0.27], root: [-0.34, 0.15, 0.1], torso: [0.14, 0.5, 0.05], head: [0.12, 0, 0], aR: [-0.15, 0.1, 1, 0.46], eR: [-0.8, -0.8, 0], aL: [0.7, 0, -1, 0.65], eL: [0.4, 0.2, -0.6], R: [0.14, 0.26, 0.12, 0.6, 0.1], L: [0.24, -0.44, 0, 0, 1], wR: push.R, wL: trail.L });
-const stamp = aim({ hip: [0, -0.34, 0.08], root: [0.22, 0, 0], torso: [0.34, 0, 0], head: [-0.16, 0, 0], aR: [-0.55, -0.6, 0.6, 0.56], eR: [-0.9, -0.2, -0.4], aL: [0.8, -0.8, 0.25, 0.56], eL: [0.6, 0, -0.9], R: [0.15, 0.42, 0, 0, 0.1], L: [0.2, -0.38, 0, 0.4, 0.9], wR: flat.R, wL: push.L });
-const sink2 = aim({ hip: [0, -0.43, 0], root: [0.32, -0.3, 0], torso: [0.42, -0.5, 0.12], head: [-0.4, 0, 0], aR: [-0.3, -0.6, -0.9, 0.64], eR: [-0.6, 0.2, -0.6], aL: [0.15, 0.2, 1, 0.6], eL: [1, -0.7, 0], R: [0.18, 0.4, 0, 0, 0.1], L: [0.22, -0.4, 0, 0.6, 0.7], wR: trail.R, wL: push.L });
-const swing2 = aim({ hip: [0, -0.32, 0.04], root: [0.14, 0, 0], torso: [0.26, -0.1, 0.05], head: [-0.1, 0, 0], aR: [-0.7, -0.5, 0.35, 0.58], eR: [-0.8, 0, -0.6], aL: [0.25, -0.15, 0.9, 0.5], eL: [0.9, -0.6, 0], R: [0.15, 0.42, 0, 0, 0.1], L: [0.2, -0.38, 0, 0.3, 0.8], wR: flat.R, wL: push.L });
+// Two ways out of a strike. After the lunge she draws back low over the rear leg, the free hand pulled in at the hip.
+// After the rising palm she drops under it into a low coil, chest turned away and the palm falling in front of her, then uncoils.
+const spring1 = aim({ hip: [0.02, -0.42, -0.28], root: [-0.12, 0.1, 0.04], torso: [0.26, 0.55, 0.03], head: [-0.06, 0, 0], aR: [-0.12, 0.05, 1, 0.58], eR: [-0.8, -0.8, 0], aL: [0.3, -0.35, 0.9, 0.36], eL: [0.8, -0.5, -0.6], R: [0.15, 0.5, 0, -0.35, 0.1], L: [0.22, -0.44, 0, 0, 1], wR: push.R, wL: [-0.7, -0.9, 0] });
+const stamp = aim({ hip: [0, -0.38, 0.14], root: [0.26, 0.05, 0], torso: [0.34, 0, 0], head: [-0.16, 0, 0], aR: [-0.55, -0.6, 0.6, 0.56], eR: [-0.9, -0.2, -0.4], aL: [0.8, -0.8, 0.25, 0.56], eL: [0.6, 0, -0.9], R: [0.15, 0.42, 0, 0, 0.1], L: [0.2, -0.38, 0, 0.4, 0.9], wR: flat.R, wL: push.L });
+const sink2 = aim({ hip: [0, -0.44, -0.02], root: [0.24, -0.25, 0], torso: [0.42, -0.45, 0.08], head: [-0.34, 0, 0], aR: [-0.15, -0.25, 1, 0.52], eR: [-0.8, -0.8, 0], aL: [0.4, -0.6, -0.8, 0.46], eL: [0.4, 0.3, -1], R: [0.18, 0.42, 0, 0, 0.1], L: [0.22, -0.44, 0, 0.6, 0.7], wR: push.R, wL: flat.L });
+const swing2 = aim({ hip: [0, -0.31, 0.05], root: [0.14, 0.05, 0], torso: [0.26, 0.05, 0.04], head: [-0.1, 0, 0], aR: [-0.3, -0.2, 1, 0.6], eR: [-0.9, -0.6, 0], aL: [0.5, -0.6, 0.4, 0.46], eL: [0.8, 0, -0.9], R: [0.15, 0.42, 0, 0, 0.1], L: [0.2, -0.38, 0, 0.3, 0.8], wR: flat.R, wL: push.L });
 // What her body does once the feet are down: [seconds, pose], then how long it takes to melt into the stance.
 const both = (list) => [list, list.map(([t, a]) => [t, flip(a)])];
-const LANDED = { 1: [both([[0, spring1], [0.07, spring1], [0.16, stamp]]), 0.15, 0.16], 2: [both([[0, flip(brake)]]), 0.16, 0.36], 3: [both([[0, snap], [0.05, past], [0.15, dig], [0.21, dig], [0.33, heave]]), 0.32, 0.18], 5: [both([[0, plant], [0.09, deep], [0.2, rear]]), 0.18, 0.18], 8: [both([[0, sink2], [0.06, sink2], [0.18, swing2]]), 0.17, 0.2] };
+const LANDED = { 1: [both([[0, spring1], [0.06, spring1], [0.17, stamp]]), 0.16, 0.18], 2: [both([[0, flip(brake)]]), 0.16, 0.36], 3: [both([[0, snap], [0.05, past], [0.15, dig], [0.21, dig], [0.33, heave]]), 0.32, 0.18], 5: [both([[0, plant], [0.09, deep], [0.2, rear]]), 0.18, 0.18], 8: [both([[0, sink2], [0.06, sink2], [0.18, swing2]]), 0.17, 0.2] };
 // Caught by a blow: folded back over the rear leg with the hands knocked low and wide of her face.
 const flinch = aim({ hip: [0, -0.24, -0.2], root: [-0.1, 0.1, 0], torso: [-0.24, 0.3, 0.12], head: [0.36, 0, 0], aL: [0.75, -0.55, 0.4, 0.52], eL: [0.6, -0.6, -0.7], aR: [-0.75, -0.7, 0.2, 0.52], eR: [-0.6, -0.5, -0.8], L: [0.16, 0.36, 0, -0.2, 0.1], R: [0.22, -0.4, 0, 0.1, 0.7], wL: [0.4, -0.6, 0], wR: [0.4, 0.6, 0] }), flinchR = flip(flinch);
 
@@ -74,46 +72,45 @@ const flinch = aim({ hip: [0, -0.24, -0.2], root: [-0.1, 0.1, 0], torso: [-0.24,
 // chest, hips and free arm travel on past it and only then spring back.
 const keys = (list) => list.map(([t, o]) => [t, aim(o, readyR)]);
 // One: arms drawn out like a bow over the rear leg, then the right shoulder drives clean through and the whole body falls in behind the palm:
-// back heel, hips, shoulder and hand in one slanted line, the left arm flung out behind to balance it.
+// she is long and low, the palm goes out level, and the left arm is flung back along the line of the rear leg.
 const loaded = { R: [0.17, 0.42, 0, -0.25, 0.05], L: [0.21, -0.45, 0, 0.2, 0.9] };
-const lunge = { R: [0.18, 0.54, 0, 0, 0.05], L: [0.2, -0.62, 0, 0.7, 0.5] };
-const line = [-0.78, -0.1, -0.62], spear = { R: [0, -0.6, -1], L: [0, 0.6, 1] }; // elbow turned out so the arm runs straight, palm up and open
+const lunge = { R: [0.18, 0.56, 0, 0, 0.05], L: [0.2, -0.68, 0, 0.7, 0.5] };
+const folded = { aL: [0.45, -0.75, -0.5, 0.42], eL: [0.5, 0.2, -1], wL: flat.L }; // and pulled in again, elbow back
 const flung = { aL: [0.25, -0.5, -1, 0.66], eL: [0.4, 0, -0.8], wL: trail.L };
 const draw1 = { aR: [0.3, 0, -1, 0.62], eR: [-0.3, 0.2, -1], aL: [-0.05, 0.12, 1, 0.66], eL: [0.6, -0.9, 0], ...loaded, wR: trail.R, wL: push.L };
 const sweep = keys([
   [0, { hip: [-0.04, -0.36, -0.26], root: [-0.18, -0.55, 0], torso: [0.24, -0.8, 0.08], ...draw1 }],
   [0.31, { hip: [-0.04, -0.39, -0.32], root: [-0.24, -0.65, 0], torso: [0.25, -0.95, 0.1], ...draw1 }],
   [0.385, { hip: [0, -0.38, -0.08], root: [0.2, 0, 0], torso: [0.2, -0.6, 0.04], head: [-0.2, 0, 0], aR: [-0.35, 0, 0.1, 0.36], eR: [-0.5, 0.1, -1], aL: [0.4, 0, 0.5, 0.5], eL: [1, -0.2, -0.3], ...lunge, wR: push.R, wL: flat.L }],
-  [0.47, { hip: [0.02, -0.4, 0.1], root: [0.6, 0.45, 0], torso: [0.1, 0.9, 0], head: [-0.5, 0, 0], aR: [0, 0.62, 1, 0.675], eR: line, ...flung, ...lunge, wR: spear.R }],
-  [0.86, { hip: [0.02, -0.43, 0.18], root: [0.66, 0.55, 0], torso: [0.12, 1.3, -0.04], head: [-0.54, 0, 0], aR: [0.1, 0.6, 1, 0.675], eR: line, ...flung, aL: [0.3, -0.3, -1, 0.66], ...lunge, wR: [0, -0.7, -1.2] }],
-  [1, { hip: [0.02, -0.3, -0.1], root: [0, 0.25, 0.06], torso: [0.16, 0.6, 0], aR: [-0.15, 0.1, 1, 0.5], eR: [-0.9, -0.6, 0], ...flung, aL: [0.5, 0, -1, 0.65], R: [0.15, 0.4, 0, 0.2, 0.1], L: [0.22, -0.5, 0, 0.1, 0.9], wR: push.R }],
+  [0.47, { hip: [0.02, -0.42, 0.1], root: [0.58, 0.45, 0], torso: [0.1, 0.95, 0], head: [-0.48, 0, 0], aR: [0.02, 0.14, 1, 0.675], eR: line, ...flung, ...lunge, wR: spear.R }],
+  [0.86, { hip: [0.02, -0.46, 0.2], root: [0.6, 0.55, 0], torso: [0.1, 1.3, -0.02], head: [-0.48, 0, 0.05], aR: [0.04, 0.1, 1, 0.675], eR: line, ...flung, ...lunge, wR: [0, -0.7, -1.2] }],
+  [1, { hip: [0.02, -0.4, -0.1], root: [0.1, 0.25, 0.04], torso: [0.2, 0.6, 0], head: [-0.1, 0, 0], aR: [-0.12, 0.05, 1, 0.54], eR: [-0.9, -0.6, 0], ...folded, R: [0.16, 0.52, 0, 0, 0.1], L: [0.22, -0.5, 0, 0.1, 0.9], wR: push.R }],
 ]);
 // Two: sunk and turned away with the palm dragging behind her, then everything goes up. She climbs right onto the ball of the front foot, back leg
 // trailing off the ground, hips thrown forward and spine bent back like a bow under the rising palm.
 const under = { R: [0.2, 0.36, 0, 0, 0.15], L: [0.21, -0.44, 0, 0.5, 0.8] };
 const rise = { R: [0.1, 0.3, 0, 0.75, 0.05], L: [0.14, -0.42, 0.24, 1.3, 0.3] };
 const drag = { aR: [0.35, -0.45, -1, 0.66], eR: [-0.6, 0.2, -0.6], aL: [0.15, -0.1, 1, 0.6], eL: [1, -0.4, 0], ...under, wR: trail.R, wL: push.L };
-const soar = { aL: [0.3, -0.7, -0.9, 0.67], eL: [0.4, 0, -0.8], ...rise, wR: spear.R, wL: trail.L };
+const soar = { aL: [0.25, -0.9, -0.7, 0.64], eL: [0.4, 0, -0.8], ...rise, wR: spear.R, wL: trail.L };
 const scoop = keys([
   [0, { hip: [-0.08, -0.42, -0.1], root: [0.26, -0.5, 0.08], torso: [0.55, -0.7, 0.3], head: [-0.36, 0, 0], ...drag }],
   [0.31, { hip: [-0.1, -0.46, -0.17], root: [0.3, -0.65, 0.1], torso: [0.62, -0.85, 0.35], head: [-0.4, 0, 0], ...drag }],
   [0.4, { hip: [-0.05, -0.4, 0.04], root: [0.3, 0, 0.05], torso: [0.4, -0.4, 0.25], head: [-0.24, 0, 0], ...drag, aR: [-0.5, -1, 0.3, 0.675], aL: [0.6, -0.2, 0.4, 0.55], wL: flat.L }],
-  [0.51, { hip: [0.02, -0.12, 0.22], root: [0.18, 0.5, 0.05], torso: [-0.2, 0.55, 0.05], head: [-0.2, 0, 0], ...soar, aR: [-0.2, 0.4, 1, 0.675], eR: line }],
-  [0.6, { hip: [0.03, 0.06, 0.28], root: [0.12, 0.62, 0.05], torso: [-0.58, 0.9, 0], head: [-0.32, 0, 0], ...soar, aR: [-0.05, 0.9, 0.65, 0.675], eR: line }],
-  [0.86, { hip: [0.03, 0.09, 0.32], root: [0.08, 0.7, 0.05], torso: [-0.7, 1.05, 0], head: [-0.4, 0, 0], ...soar, aR: [0.02, 1, 0.4, 0.675], eR: line, wR: [0, -0.7, -1.25] }],
-  [1, { hip: [0.03, -0.26, 0.12], root: [0.26, 0.2, 0], torso: [0.2, 0.3, 0], head: [-0.24, 0, 0], aR: [-0.45, -0.35, 1, 0.67], eR: line, aL: [1, -0.3, 0.1, 0.62], eL: [0.4, 0, -0.8], R: [0.18, 0.4, 0, 0, 0.1], L: [0.22, -0.42, 0, 0.8, 0.6], wR: flat.R, wL: flat.L }],
+  [0.51, { hip: [0.02, -0.14, 0.2], root: [0.26, 0.65, 0.03], torso: [-0.1, 0.9, 0.05], head: [-0.2, 0, 0], ...soar, aR: [-0.2, 0.4, 1, 0.675], eR: line }],
+  [0.6, { hip: [0.03, 0.04, 0.26], root: [0.2, 0.8, 0.03], torso: [-0.44, 1.25, 0.05], head: [-0.26, 0, 0], ...soar, aR: [-0.08, 0.95, 0.8, 0.675], eR: line }],
+  [0.86, { hip: [0.03, 0.08, 0.31], root: [0.18, 0.9, 0.03], torso: [-0.58, 1.4, 0.05], head: [-0.3, 0, 0], ...soar, aR: [-0.05, 1, 0.65, 0.675], eR: line, wR: [0, -0.7, -1.25] }],
+  [1, { hip: [0.03, -0.26, 0.12], root: [0.26, 0.2, 0], torso: [0.2, 0.3, 0], head: [-0.24, 0, 0], aR: [-0.15, 0, 1, 0.62], eR: [-0.8, -0.6, 0], ...folded, R: [0.18, 0.4, 0, 0, 0.1], L: [0.22, -0.44, 0, 0.8, 0.6], wR: push.R }],
 ]);
 // Three: a deep coil, one quick turn on the way up with the knee folded at the foe, then the hips are thrown into the kick: leg out in front, spine bent back
-// over it, the other heel tucked up behind and both arms flung out. She rolls forward out of it, straight down into the landing.
+// over it, the other heel tucked up behind and both arms flung out. From full stretch she drops straight into one low landing and rises smoothly out of it.
 const tight = { R: [0.17, 0.3, 0, 0, 0.2], L: [0.2, -0.28, 0, 0.35, 0.6] };
-const perch = { R: [0.17, 0.4, 0, 0, 0.15], L: [0.18, -0.14, 0, 0.8, 0.4] };
 // Fists up in front of the chest for as long as she is in the air: one leading over the kicking leg, one by the chin.
 const guard = { hR: [0.13, 0.47, 0.48, 0.7, -0.8, 0], hL: [0.07, 0.33, 0.35, 0.6, -0.9, 0], wL: fist, wR: fist };
 const back = { aL: [0.5, -0.6, -0.8, 0.64], eL: [0.4, 0, -0.8], aR: [-0.5, -0.6, -0.8, 0.64], eR: [-0.4, 0, -0.8], wL: trail.L, wR: trail.R };
 // The coil: elbow back, fist at the ribs, the other arm folded across her.
 const wound = { aR: [0.3, -0.05, -1, 0.64], eR: [-0.3, 0.2, -1], aL: [-0.05, 0.05, 1, 0.65], eL: [0.6, -0.9, 0], wL: push.L, wR: trail.R };
 const wide = { aL: [0.6, 0.5, -0.8, 0.67], eL: [0.4, 0, -0.8], aR: [-0.7, -0.6, -0.4, 0.66], eR: [-0.4, 0, -0.8], wL: trail.L, wR: trail.R };
-const splay = { aL: [0.3, 0.7, -0.9, 0.66], eL: [0.4, 0, -0.8], eR: [-0.8, 0, -0.5], R: [0.2, 0.36, 0, 0, 0.2], L: [0.24, -0.5, 0, 0.8, 0.5], wL: trail.L, wR: [-0.9, 1.1, 0] };
+const crouched = { aR: [-0.15, -0.35, 1, 0.5], eR: [-0.9, -0.6, 0], aL: [0.8, -0.4, -0.5, 0.58], eL: [0.5, 0.2, -0.8], R: [0.2, 0.4, 0, 0, 0.2], L: [0.28, -0.42, 0, 0.8, 0.6], wL: flat.L, wR: push.R };
 const kick = keys([
   [0, { hip: [0, -0.4, -0.06], root: [0.2, 0, 0], torso: [0.46, -0.6, 0], ...wound, ...tight }],
   [0.215, { hip: [0, -0.43, -0.12], root: [0.28, 0, 0], torso: [0.62, -0.9, 0.1], head: [-0.24, 0, 0], ...wound, ...tight }],
@@ -121,40 +118,39 @@ const kick = keys([
   [0.35, { hip: [0, 0.16, 0.1], root: [-0.2, 0.5, 0], torso: [0, 0.2, 0], ...guard, ...tight }],
   [0.46, { hip: [0, 0.32, 0.26], root: [-0.45, 0.9, 0], torso: [-0.34, -0.2, -0.2], head: [0.38, 0, 0], ...wide, ...tight }],
   [0.7, { hip: [0, 0.3, 0.34], root: [-0.5, 1, 0], torso: [-0.42, -0.1, -0.22], head: [0.44, 0, 0], ...wide, aL: [0.5, 0.65, -0.8, 0.67], ...tight }],
-  [0.77, { hip: [0, 0.14, 0.28], root: [0, 0.75, 0], torso: [0.15, 0.2, -0.1], head: [0.1, 0, 0], ...wide, ...tight }],
-  [0.83, { hip: [0, -0.12, 0.2], root: [0.42, 0.4, 0], torso: [0.5, 0.4, 0.05], head: [-0.36, 0, 0], ...splay, aR: [-0.1, -0.5, 1, 0.66] }],
-  [0.89, { hip: [0, -0.42, 0.06], root: [0.5, 0.3, 0], torso: [0.62, 0.5, 0.1], head: [-0.5, 0, 0], ...splay, aR: [0.1, -1, 0.55, 0.6] }],
-  [0.95, { hip: [0, -0.48, 0.05], root: [0.52, 0.3, 0], torso: [0.66, 0.55, 0.1], head: [-0.52, 0, 0], ...splay, aR: [0.1, -1, 0.5, 0.56] }],
-  [1, { hip: [0, -0.48, 0.05], root: [0.48, 0.3, 0], torso: [0.62, 0.5, 0.1], head: [-0.48, 0, 0], ...splay, aR: [0.1, -1, 0.5, 0.57] }],
+  [0.75, { hip: [0, 0.08, 0.26], root: [0, 0.75, 0], torso: [0.1, 0.1, -0.05], head: [0, 0, 0], ...crouched, aR: [-0.4, -0.1, 0.9, 0.56], aL: [0.7, 0.1, -0.8, 0.62] }],
+  [0.8, { hip: [0, -0.3, 0.14], root: [0.26, 0.4, 0], torso: [0.36, 0.15, 0], head: [-0.34, 0, 0], ...crouched, aL: [0.75, -0.2, -0.65, 0.6] }],
+  [0.85, { hip: [0, -0.51, 0.05], root: [0.32, 0.25, 0], torso: [0.44, 0.1, 0], head: [-0.44, 0, 0], ...crouched }],
+  [0.93, { hip: [0, -0.49, 0.04], root: [0.28, 0.18, 0], torso: [0.42, 0.08, 0], head: [-0.4, 0, 0], ...crouched, aL: [0.8, -0.5, -0.2, 0.54] }],
+  [1, { hip: [0, -0.42, 0.02], root: [0.2, 0.1, 0], torso: [0.36, 0.05, 0], head: [-0.3, 0, 0], ...crouched, aL: [0.75, -0.55, 0.1, 0.5] }],
 ]);
 // One quick turn on the way up, over before the knee points at the foe. The hip opens as the leg goes out.
-const turn = [[0, 0], [0.15, -0.35], [0.31, TAU + 0.25], [0.46, TAU + 0.9], [0.64, TAU + 1], [0.72, TAU + 0.75], [0.8, TAU + 0.4], [0.87, TAU + 0.3], [1, TAU + 0.3]];
+const turn = [[0, 0], [0.15, -0.35], [0.31, TAU + 0.25], [0.46, TAU + 0.9], [0.65, TAU + 1], [0.71, TAU + 0.75], [0.76, TAU + 0.4], [0.82, TAU + 0.22], [1, TAU + 0.12]];
 
-// ---- raising the dust devil: one quick crouch with the arms swept back, up off a straight leg, and at the top she is a drawn bow: chest out, heels tucked
-// behind her, the left hand cocked over her head. She tips over, dives shoulder first and drives that palm into the ground with her whole weight.
+// ---- raising the dust devil: one deep crouch with the arms swept back, up off a straight leg, and at the top she is a drawn bow over tucked
+// knees: the right hand aims at the ground ahead, the left is cocked high behind her. She plunges down that line, drives the palm in, and folds over it.
 const planted = { R: [0.23, 0.2, 0, 0, 0.35], L: [0.25, -0.2, 0, 0, 0.6] };
 const settled = { L: [0.22, -0.26, 0, 0.7, 0.6], R: [0.24, 0.38, 0, 0, 0.3] };
 const swept = (up) => ({ aL: [0.55, up, -1, 0.66], eL: [0.5, 0.2, -0.8], aR: [-0.55, up, -1, 0.66], eR: [-0.5, 0.2, -0.8], wL: trail.L, wR: trail.R });
-const smash = { eL: [1, 0, 0], eR: [-0.5, 0.2, -0.6], wL: [-1.2, -1.1, 0], wR: trail.R };
-const strewn = { R: [0.26, 0.3, 0, 0.1, 0.5], L: [0.42, -0.62, 0, 0.6, 0.8] };
-const bow = { aL: [0.4, 0.85, -0.8, 0.6], eL: [0.5, 1, 0.1], aR: [-0.1, 0.35, 1, 0.67], wL: [-1.2, -0.9, 0], wR: push.R, ...settled };
+const smash = { eL: [1, 0, 0], eR: [-0.4, 0.6, -0.6], wL: [-1.2, -1.1, 0], wR: fist, ...settled, L: [0.24, -0.3, 0, 0.7, 0.6] };
+const over = { aL: [0.35, 1, -0.45, 0.62], eL: [0.9, 0.6, -0.3], aR: [-0.1, 0.05, 1, 0.66], eR: [-0.8, -0.6, 0], wL: [-1, -0.9, 0], wR: push.R, ...settled };
 const raise = keys([
-  [0, { hip: [0, -0.42, -0.06], root: [0.4, -0.2, 0], torso: [0.56, -0.3, 0], head: [-0.46, 0, 0], ...swept(-0.1), ...settled }],
-  [0.13, { hip: [0, -0.46, -0.08], root: [0.48, -0.3, 0], torso: [0.68, -0.4, 0], head: [-0.56, 0, 0], ...swept(0.35), ...settled }],
-  [0.2, { hip: [0, -0.36, 0.02], root: [0.4, -0.25, 0], torso: [0.4, -0.2, 0], head: [-0.4, 0, 0], ...swept(-0.3), aL: [1, -0.5, -0.4, 0.66], ...settled }],
-  [0.245, { hip: [0, -0.12, 0.1], root: [0.26, -0.18, 0], torso: [0.05, 0, 0.05], head: [-0.3, 0, 0], ...bow, aR: [-0.4, -0.2, 1, 0.6], aL: [1, 0.3, -0.2, 0.67] }],
-  [0.29, { hip: [0, 0.12, 0.18], root: [0.16, -0.1, 0], torso: [-0.26, 0.3, 0.1], head: [-0.2, 0, 0], ...bow, aR: [-0.1, 0.6, 1, 0.67], aL: [0.45, 0.8, -0.3, 0.64] }],
-  [0.41, { hip: [0, 0.38, 0.22], root: [0.1, 0.1, 0], torso: [-0.5, 0.5, 0.15], ...bow, aR: [-0.1, 0.8, 1, 0.67], aL: [0.5, 0.75, -0.6, 0.66] }],
-  [0.57, { hip: [0, 0.45, 0.24], root: [0.42, 0.35, 0], torso: [-0.9, 0.75, 0.1], head: [-0.1, 0, 0.45], ...bow, aR: [-0.05, 0, 1, 0.67], aL: [0.42, 0.95, -0.7, 0.62] }],
-  [0.65, { hip: [0, 0.36, 0.2], root: [0.72, 0.15, 0], torso: [-0.15, 0.2, 0.05], head: [-0.4, 0, 0.45], ...bow, aL: [0.15, 1, 0.35, 0.66] }],
-  [0.715, { hip: [0, 0.16, 0.14], root: [1.1, -0.05, 0], torso: [0.35, -0.6, 0], head: [-0.66, 0, 0.4], ...smash, aL: [0.05, -0.45, 1, 0.675], aR: [-0.4, 0.5, -0.9, 0.66], ...strewn }],
-  [0.785, { hip: [0, -0.26, 0.02], root: [0.9, -0.2, 0], torso: [0.55, -0.6, 0], head: [-0.7, 0, 0.55], ...smash, aL: [0.05, -1, 0.7, 0.66], aR: [-0.35, 0.7, -0.8, 0.67], ...strewn }],
-  [0.83, { hip: [0, -0.48, -0.03], root: [0.74, -0.3, 0], torso: [0.62, -0.6, 0], head: [-0.72, 0, 0.6], ...smash, aL: [0.05, -1, 0.55, 0.54], aR: [-0.3, 0.85, -0.7, 0.67], ...strewn }],
-  [0.9, { hip: [0, -0.5, -0.02], root: [0.76, -0.32, 0], torso: [0.68, -0.7, 0], head: [-0.74, 0, 0.6], ...smash, aL: [0.05, -1, 0.5, 0.48], aR: [-0.2, 1, -0.5, 0.67], ...strewn }],
-  [1, { hip: [0, -0.22, -0.1], root: [0.24, 0, 0], torso: [0.42, -0.2, 0], head: [-0.4, 0, 0], ...smash, aL: [0.4, -0.75, 0.7, 0.66], aR: [-0.7, 0.3, -0.5, 0.66], ...strewn }],
+  [0, { hip: [0, -0.3, 0], root: [0.12, 0, 0], torso: [0.3, 0.05, 0], ...swept(0), aL: [0.3, -0.5, 0.8, 0.52], aR: [-0.3, -0.5, 0.8, 0.52], ...settled }],
+  [0.16, { hip: [0, -0.4, -0.03], root: [0.2, -0.05, 0], torso: [0.5, -0.15, 0], head: [-0.3, 0, 0], ...swept(0), aL: [0.5, -1, -0.2, 0.64], aR: [-0.5, -1, -0.2, 0.64], ...settled }],
+  [0.31, { hip: [0, -0.46, 0], root: [0.36, -0.1, 0], torso: [0.66, -0.3, 0], head: [-0.46, 0, 0], ...swept(0.15), ...settled }],
+  [0.37, { hip: [0, -0.18, 0.1], root: [0.3, 0, 0], torso: [0.15, 0.05, 0.05], head: [-0.24, 0, 0], ...over, aL: [0.8, -0.1, -0.6, 0.62], aR: [-0.3, -0.1, 1, 0.6] }],
+  [0.44, { hip: [0, 0.16, 0.18], root: [0.04, -0.1, 0], torso: [-0.3, 0.3, 0.15], head: [-0.06, 0, 0.1], ...over, aL: [0.4, 0.9, -0.5, 0.62], aR: [-0.1, 0.25, 1, 0.6] }],
+  [0.53, { hip: [0, 0.28, 0.14], root: [-0.12, -0.2, 0], torso: [-0.62, 0.5, 0.25], head: [0.2, 0.1, 0.2], ...over }],
+  [0.61, { hip: [0, 0.29, 0.18], root: [0, -0.2, 0], torso: [-0.62, 0.55, 0.25], head: [-0.1, 0.1, 0.2], ...over, aR: [-0.1, -0.2, 1, 0.66] }],
+  [0.665, { hip: [0, 0.22, 0.12], root: [0.5, -0.1, 0], torso: [0.12, 0, 0.05], head: [-0.4, 0.2, 0.2], ...over, aL: [0.15, 0.6, 0.9, 0.62], aR: [-0.45, -0.7, 0.4, 0.46], eR: [-0.6, 0, -0.8], wR: fist }],
+  [0.715, { hip: [0, 0.1, 0.08], root: [0.68, 0, 0], torso: [0.34, -0.45, 0], head: [-0.62, 0.3, 0.2], ...smash, aL: [0.05, -1, 0.95, 0.675], aR: [-0.5, -0.5, -0.6, 0.46] }],
+  [0.785, { hip: [0, -0.26, 0.06], root: [0.48, -0.08, 0], torso: [0.56, -0.42, 0], head: [-0.6, 0.1, 0.15], ...smash, aL: [0.05, -1, 0.7, 0.66], aR: [-0.7, -0.05, -0.9, 0.5] }],
+  [0.83, { hip: [0, -0.48, 0.08], root: [0.34, -0.1, 0], torso: [0.74, -0.46, -0.05], head: [-0.62, 0.1, 0.18], ...smash, aL: [0.05, -1, 0.62, 0.6], aR: [-0.7, -0.05, -0.9, 0.5] }],
+  [0.89, { hip: [0, -0.52, 0.06], root: [0.34, -0.12, 0], torso: [0.86, -0.52, -0.05], head: [-0.66, 0.1, 0.2], ...smash, aL: [0.05, -1, 0.55, 0.52], aR: [-0.7, 0, -0.9, 0.52] }],
+  [1, { hip: [0, -0.32, 0.04], root: [0.18, -0.04, 0], torso: [0.44, -0.2, 0], head: [-0.36, 0, 0], ...smash, aL: [0.35, -0.9, 0.6, 0.6], aR: [-0.6, -0.4, 0.3, 0.46] }],
 ]);
-// The ground throws her back up: a light hop onto the rear leg, arms opening, then guard.
-const bounce = aim({ hip: [0, -0.14, -0.22], root: [-0.12, 0.1, 0], torso: [0.12, 0.3, 0], head: [-0.06, 0, 0], aL: [0.7, -0.3, 0.5, 0.6], eL: [0.8, -0.4, -0.5], aR: [-0.6, 0, 0.8, 0.62], eR: [-0.8, -0.6, 0], R: [0.2, 0.26, 0, 0.55, 0.3], L: [0.26, -0.42, 0, 0.3, 0.8], wL: flat.L, wR: push.R }, readyR);
+// Then she springs up out of it into guard.
+const bounce = aim({ hip: [0, -0.24, -0.04], root: [0.06, 0, 0], torso: [0.24, 0, 0], head: [-0.12, 0, 0], aL: [0.5, -0.6, 0.5, 0.5], eL: [0.8, -0.1, -0.7], aR: [-0.3, -0.1, 1, 0.5], eR: [-0.8, -0.8, 0], ...settled, wL: flat.L, wR: push.R }, readyR);
 LANDED[7] = [[[[0, bounce], [0.12, bounce]], [[0, bounce], [0.12, bounce]]], 0.12, 0.26];
 // The great storm: crouch, spin up with the arms wrapped in, burst open at the top, land low.
 const storm = keys([
@@ -173,6 +169,7 @@ const gale = [[0, 0], [0.12, -0.9], [0.5, Math.PI * 3], [0.83, Math.PI * 4]];
 const HEFT = { torso: [40, 0.92], head: [20, 0.9], arm: [58, 0.88], fore: [50, 0.8], hand: [20, 0.55], leg: [34, 0.95], hip: [33, 0.9] };
 const QUICK = { ...HEFT, torso: [54, 0.95], arm: [85, 0.95], fore: [80, 0.92], hip: [44, 0.95] }; // into the coil
 const LEAP = { ...HEFT, torso: [36, 0.92], leg: [44, 0.92], hip: [40, 0.88] };
+const LANCE = { ...LEAP, head: [42, 0.92] }; // the dash strike: her eyes stay on the target while the chest whips round
 const WHIP = { ...LEAP, leg: [60, 0.95], hip: [54, 0.92] };
 const RUN = { torso: [30, 0.9], head: [22, 0.9], arm: [34, 0.85], fore: [30, 0.8], hand: [16, 0.5], leg: [40, 0.9], hip: [26, 0.9] };
 // Coming out of a strike or a stop: quick at first, with a little give at the end.
@@ -195,7 +192,7 @@ function free(p, n, angle, out, bend, yaw = p.root[1]) {
 }
 // Where a foot goes while it is off the ground, from behind her to in front: it trails long and straight after the push,
 // folds up as it passes, drives the knee to hip height with the shin hanging from it, and drops under her as it lands. [share of the swing, metres].
-const PASS = [0.17, 0.33, 0.5, 0.66, 0.84], ALONG = [-0.68, -0.5, 0.02, 0.27, 0.34], HIGH = [0.26, 0.48, 0.54, 0.5, 0.3];
+const PASS = [0.17, 0.33, 0.5, 0.66, 0.84], ALONG = [-0.68, -0.48, 0.08, 0.38, 0.44], HIGH = [0.26, 0.5, 0.58, 0.57, 0.42];
 const swing = (q, from, to, k) => [curve(q, [[0, from], ...PASS.map((t, i) => [t, ALONG[i] * k]), [1, to]]), curve(q, [[0, 0], ...PASS.map((t, i) => [t, HIGH[i] * k]), [1, 0]])];
 const footFirst = (r) => { const e = (n) => { r.j['foot' + n].updateWorldMatrix(true, false); const m = r.j['foot' + n].matrixWorld.elements; return [m[12], m[14]]; }; return ahead(r, e('R'), e('L')); };
 const ahead = (r, a, b) => { const y = r.root.rotation.y; return (a[0] - b[0]) * S(y) + (a[1] - b[1]) * C(y) > 0; }, rightFirst = (r) => ahead(r, [r.ground.R.x, r.ground.R.z], [r.ground.L.x, r.ground.L.z]);
@@ -203,7 +200,7 @@ const DOWN = 0.075, UP = 0.11, KICK = 0.74, STORM = 0.96;
 
 MOTION.hero('suri', {
   rest: easy, ready,
-  kickTime: KICK, landAt: 0.8,
+  kickTime: KICK, landAt: 0.75,
   // ahead: a step lands this many seconds further on. apart: past this both feet may move at once.
   // len: ground covered by two steps. stance: ground covered while a foot is down. reach: shifts that behind her.
   // lunge: below this speed a strike takes single steps rather than running strides. step: how long such a step takes.
@@ -223,14 +220,15 @@ MOTION.hero('suri', {
     if (!(t > r.kickT)) r.carry = wrap(r.cur.root[1]); // a new kick carries on from the last strike's twist
     r.kickT = t;
     p.root[1] = wrap(curve(u, turn) + r.carry * Math.exp(-t * 22)); r.snap = true;
-    if (u > 0.8) r.from = 4;
-    r.low = u > 0.8; // she lands deep, and rises straight from there
-    if (u < 0.2 || u > 0.84) return; // both feet on the ground
-    r.step = 0; r.toes = u < 0.72 ? 0.35 : -0.45;
+    if (u > 0.76) r.from = 4;
+    r.low = u > 0.76; // she lands deep, and rises straight from there
+    if (u < 0.2 || u > 0.79) return; // both feet on the ground
+    r.step = 0; r.toes = u < 0.68 ? 0.35 : -0.35;
     const y = u < 0.31 ? 0.25 : p.root[1], v = u + 0.045 / KICK; // the folded legs turn with her; legs start early so they arrive on the hit
     // The back leg shoves straight, folds under her in the air, then comes down first and gives under her weight.
-    free(p, 'R', curve(v, [[0.2, -0.7], [0.3, -1.7], [0.41, -2], [0.48, -1.72], [0.68, -1.85], [0.74, -1.6], [0.81, -1.15], [0.87, -1], [0.97, -1]]), -0.05, curve(v, [[0.2, 1], [0.3, 2.1], [0.41, 2.2], [0.48, 0.04], [0.69, 0], [0.75, 0.8], [0.81, 1.1], [0.87, 1.2], [0.97, 1.4]]), y);
-    free(p, 'L', curve(u, [[0.2, 0.3], [0.29, 0.55], [0.4, 0.3], [0.48, 0.75], [0.65, 0.85], [0.73, 0.45], [0.8, 0.35], [0.9, 0.7]]), 0.1, curve(u, [[0.2, 0.3], [0.29, 0.05], [0.4, 1.8], [0.48, 1.95], [0.65, 1.9], [0.73, 1], [0.8, 0.3], [0.9, 0.5]]), y);
+    free(p, 'R', curve(v, [[0.2, -0.7], [0.3, -1.7], [0.41, -2], [0.48, -1.72], [0.69, -1.85], [0.74, -1.5], [0.79, -1.1], [0.85, -1]]), -0.05, curve(v, [[0.2, 1], [0.3, 2.1], [0.41, 2.2], [0.48, 0.04], [0.69, 0], [0.74, 0.8], [0.79, 1.2], [0.85, 1.5]]), y);
+    free(p, 'L', curve(u, [[0.2, 0.3], [0.29, 0.55], [0.4, 0.3], [0.48, 0.3], [0.65, 0.3], [0.71, 0.35], [0.79, 0.75]]), 0.1, curve(u, [[0.2, 0.3], [0.29, 0.05], [0.4, 1.8], [0.48, 1.75], [0.65, 1.8], [0.71, 1.2], [0.79, 0.7]]), y);
+    p.legL[1] = -0.75 * curve(u, [[0.36, 0], [0.46, 1], [0.66, 1], [0.76, 0]]); // knee turned to the foe, so the heel tucks up behind her
     r.from = 4;
   },
   // Her own versions of moves that are otherwise shared.
@@ -242,9 +240,9 @@ MOTION.hero('suri', {
       if (r.alert) { a.set(ready); MOTION.heroes.suri.alert(a, t); if (r.right ?? true) a.set(flip(a)); r.palm = 0.3; }
       else {
         // A slow roll of the weight from foot to foot with a small bounce on each. The hips lead; chest, shoulders and then the arms come after.
-        r.palm = 0.3; const f = 2.5, w = 0.5 + 0.5 * S(t * f), e = 0.5 + 0.5 * S(t * f - 0.55), c = 0.5 + 0.5 * S(t * f - 0.9), h = 0.5 - 0.5 * C(t * f * 2 + 0.4);
+        r.palm = 0.3; const f = 2.2, w = 0.5 + 0.5 * S(t * f), e = 0.5 + 0.5 * S(t * f - 0.55), c = 0.5 + 0.5 * S(t * f - 0.9), h = 0.5 - 0.5 * C(t * f * 2 + 0.4);
         for (let i = 0; i < SLOTS; i++) a[i] = lerp(aft[i], fore[i], i < 6 || (i > 23 && i < 34) ? w : i < 12 ? e : c);
-        a[1] -= h * 0.05; a[6] += h * 0.04; a[10] += (EASE.soft(clamp(S(t * 0.6 + 0.4) * 2 + 0.5, 0, 1)) - 0.5) * 0.3; if (r.left) a.set(flip(a));
+        a[1] -= h * 0.025; a[6] += h * 0.05; a[10] += (EASE.soft(clamp(S(t * 0.6 + 0.4) * 2 + 0.5, 0, 1)) - 0.5) * 0.3; if (r.left) a.set(flip(a));
       }
       // Out of a run or a dash she skids; out of anything quick she settles rather than drifts.
       // from: 1 a strike or landing on the right foot, 2 a run, 3 the dash strike, 5 the dodge, 6 left foot first, 7 the slam, 8 the rising palm.
@@ -254,7 +252,7 @@ MOTION.hero('suri', {
         r.left = !r.right;
         r.from = r.low = 0; r.soft = 1; if (t > 0.3) r.skid = r.soft = 0;
       }
-      if (r.soft && t < 0.7) r.heft = (r.flew === 3 || r.flew === 5) && t < 0.32 ? LEAP : (r.flew === 1 || r.flew === 8) && r.alert && t < 0.12 ? BACK : SETTLE; else r.soft = 0;
+      if (r.soft && t < 0.7) r.heft = (r.flew === 3 || r.flew === 5) && t < 0.32 ? (r.flew === 3 ? LANCE : LEAP) : (r.flew === 1 || r.flew === 8) && r.alert && t < 0.12 ? BACK : SETTLE; else r.soft = 0;
       r.hurry = r.soft && t < 0.6 ? (r.flew === 3 || r.flew === 5 ? 2 : 1) : 0;
       if (r.skid) {
         const [list, hold, fade] = LANDED[r.flew], k = r.skid * (1 - EASE.soft(clamp((t - hold) / fade, 0, 1)));
@@ -271,17 +269,17 @@ MOTION.hero('suri', {
       r.bob[3] = -C(a) * 0.2 * k;
       r.bob[4] = load * 0.022 * k;
       r.toff[1] = -0.035 - 0.015 * k - 0.07 * go;
-      p.root[0] = 0.38 * Math.max(k, go) + 0.06 * go; // leaning from the first step
-      p.torso[0] = 0.38 * Math.max(k, go) + 0.03 + 0.08 * go;
-      p.torso[1] = arm * 0.62 * k;
-      p.head[0] = -0.34 * k; // eyes on where she is going
+      p.root[0] = 0.44 * Math.max(k, go); // one lean from the first step on
+      p.torso[0] = 0.3 * Math.max(k, go) + 0.03;
+      p.torso[1] = arm * 0.8 * k;
+      p.head[0] = -0.38 * k; // eyes on where she is going
       p.torso[2] = -C(a - r.duty * Math.PI + 0.3) * 0.08 * k;
       for (const [i, n] of [[1, 'L'], [-1, 'R']]) {
         const s = i * arm, fwd = Math.max(0, -s), bk = Math.max(0, s);
-        p['arm' + n][0] = (s * (s > 0 ? 1.25 * (1 - 0.6 * go) : 1.15) - 0.5) * k;
-        p['arm' + n][2] = i * (0.5 + bk * 0.06);
-        p['arm' + n][1] = -i * fwd * 0.35 * k;
-        p['fore' + n][0] = -0.4 - (1.5 - fwd * 0.4 - bk * 0.05) * k;
+        p['arm' + n][0] = (s * (s > 0 ? 1.85 * (1 - 0.5 * go) : 1.35) - 0.15) * k;
+        p['arm' + n][2] = i * (0.36 - bk * (n === 'L' ? -0.28 : 0.32));
+        p['arm' + n][1] = -i * fwd * 0.15 * k;
+        p['fore' + n][0] = -0.4 - (1.2 - fwd * 0.04 + bk * 0.02) * k;
         r.wrist[n][0] = s * 0.25 * k;
       }
       r.step = 1; r.want.L[0] = r.want.R[0] = 0.1;
@@ -290,7 +288,7 @@ MOTION.hero('suri', {
     // Two moves share this name: the dash strike and the dodge. The foot that is in front leads both.
     dash(t, p, r) {
       const hit = r === G.rig() && G.P.act; if (!(t > r.dashT)) r.right = hit ? true : footFirst(r); // the leap always ends right foot first
-      r.dashT = t; r.heft = LEAP; r.palm = 0.4;
+      r.dashT = t; r.heft = hit ? LANCE : LEAP; r.palm = 0.4;
       const a = r.right ? 'L' : 'R', b = r.right ? 'R' : 'L', i = r.right ? 1 : -1;
       if (hit) mix(coil, snap, EASE.soft(clamp((t - 0.17) / 0.06, 0, 1)), now); else mix(shove, skim, EASE.soft(clamp((t - 0.05) / 0.06, 0, 1)), now);
       if (hit) now[1] -= 0.08 * (1 - clamp(t / 0.07, 0, 1));
@@ -317,10 +315,10 @@ MOTION.hero('suri', {
       chain(u, r.gale ? storm : raise, STORM, p, r); r.heft = LEAP;
       if (!r.gale) {
         if (u > 0.8) r.from = 7;
-        if (u < 0.21 || u > 0.79) return;
-        r.step = 0; r.toes = 0.95;
-        free(p, 'R', curve(u, [[0.21, -0.6], [0.27, -1.6], [0.4, -1.7], [0.49, 0.6], [0.58, 0.95], [0.7, 0.6], [0.79, -0.9]]), -0.1, curve(u, [[0.21, 1], [0.27, 2], [0.4, 2.2], [0.49, 1.6], [0.58, 1.7], [0.7, 1.5], [0.79, 1.6]]));
-        free(p, 'L', curve(u, [[0.21, 0.5], [0.3, 0.55], [0.42, 0.8], [0.58, 1.2], [0.7, 1.3], [0.79, 0.95]]), 0.12, curve(u, [[0.21, 0.4], [0.27, 0.05], [0.4, 0.15], [0.5, 1.5], [0.58, 1.8], [0.7, 0.6], [0.79, 0.1]]));
+        if (u < 0.36 || u > 0.79) return;
+        r.step = 0; r.toes = u < 0.68 ? 0.9 : -0.2;
+        free(p, 'R', curve(u, [[0.36, -0.7], [0.41, -1.6], [0.47, -1.85], [0.6, -1.7], [0.7, -1.25], [0.79, -1]]), -0.1, curve(u, [[0.36, 1.1], [0.41, 2], [0.47, 2.2], [0.6, 2.2], [0.7, 1.9], [0.79, 1.5]]));
+        free(p, 'L', curve(u, [[0.36, 0.5], [0.4, 0.4], [0.46, 0], [0.6, 0.25], [0.7, 0.55], [0.79, 0.45]]), 0.12, curve(u, [[0.36, 0.3], [0.385, 0.6], [0.415, 1.7], [0.46, 2.25], [0.6, 2.2], [0.7, 1.1], [0.79, 1.1]]));
         return;
       }
       p.root[1] = wrap(curve(u, gale)); r.snap = true;
