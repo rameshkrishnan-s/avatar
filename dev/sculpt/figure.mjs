@@ -16,14 +16,14 @@ export function figure(o) {
   F.weigh = (part = '') => (x, y, z) => {
     const w = new Array(17).fill(0), L = x > 0, [, ay, az] = F.armLocal(x, y, z), [ax] = F.armLocal(x, y, z), t = -ay, r = hypot(ax, az);
     let arm = sm(...(part === 'jacket' ? F.ease : [-0.035, 0.085]), t) * sm(...(part === 'jacket' && F.bell ? [lerp(F.reach, F.bell[0], sm(0.04, 0.2, t)), lerp(F.near, F.bell[1], sm(0.04, 0.2, t))] : [F.reach || 0.19, F.near || 0.1]), r) * sm(SHOULDER - 0.3, SHOULDER - 0.16, y + max(0, abs(x) - F.sx)); if (part === 'arm') arm = max(arm, sm(0.0, 0.1, t)); if (part === 'torso' || part === 'skirt' || part === 'legs') arm = 0;
-    const fore = sm(0.25, 0.37, t), hand = sm(0.595, 0.655, t), fing = part === 'hand' ? sm(0.715, 0.75, t) * sm(0.055, 0.035, az * F.hand ** -1) : 0, k = L ? 0 : 4;
+    const fore = sm(...(F.elbow || [0.25, 0.37]), t), hand = sm(0.595, 0.655, t), fing = part === 'hand' ? sm(0.715, 0.75, t) * sm(0.055, 0.035, az * F.hand ** -1) : 0, k = L ? 0 : 4;
     w[3 + k] = arm * (1 - fore); w[4 + k] = arm * fore * (1 - hand); w[5 + k] = arm * fore * hand * (1 - fing); w[6 + k] = arm * fore * hand * fing;
     const rest = 1 - arm, head = part === 'skirt' || part === 'legs' ? 0 : sm(1.6, 1.68, y); w[2] = rest * head; let body = rest * (1 - head);
     if (part === 'skirt') {
       const top = F.belt || 1.0, len = top - (F.hem || 0.75), u = clamp((top - y) / len), leg = sm(0.05, 0.75, u) * (F.sway || 0.72), side = sm(-0.13, 0.13, x), shin = F.hem < 0.5 ? sm(0.55, 0.2, y) * 0.55 : 0;
       w[11] = body * leg * side * (1 - shin); w[12] = body * leg * side * shin; w[14] = body * leg * (1 - side) * (1 - shin); w[15] = body * leg * (1 - side) * shin; body *= 1 - leg; w[1] = body * 0.6; w[0] = body * 0.4; return w;
     }
-    const [, ly] = F.legLocal(x, y, z), leg = part === 'torso' ? 0 : sm(...(part === 'legs' ? F.bend : [0.05, -0.1]), ly) * sm(...(part === 'legs' ? F.fork : [-0.012, 0.04]), abs(x) + max(0, -ly - 0.06) * 0.6), knee = sm(-0.33, -0.47, ly), foot = part === 'foot' ? 1 : sm(-0.715, -0.765, ly), q = L ? 0 : 3;
+    const [, ly] = F.legLocal(x, y, z), leg = part === 'torso' ? 0 : (part === 'legs' && F.lap ? lerp(sm(...F.bend, ly), sm(...F.lap, ly), sm(-0.05, 0.07, z)) : sm(...(part === 'legs' ? F.bend : [0.05, -0.1]), ly)) * sm(...(part === 'legs' ? F.fork : [-0.012, 0.04]), abs(x) + max(0, -ly - 0.06) * 0.6), knee = sm(-0.33, -0.47, ly), foot = part === 'foot' ? 1 : sm(-0.715, -0.765, ly), q = L ? 0 : 3;
     w[11 + q] += body * leg * (1 - knee); w[12 + q] += body * leg * knee * (1 - foot); w[13 + q] += body * leg * knee * foot; body *= 1 - leg;
     const up = sm(0.93, 1.1, y); w[1] += body * up; w[0] += body * (1 - up); return w;
   };
